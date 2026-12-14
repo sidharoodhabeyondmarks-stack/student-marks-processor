@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Marks Processor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Student Marks Processor</h1>
+        <p class="subtitle">Java Backend | Scanner | Wrapper Classes | Ranking</p>
+
+        <div class="form-box">
+            <h2>Enter Student Details</h2>
+
+            <label>Number of Students</label>
+            <input type="number" id="count" min="1" max="100" value="3">
+
+            <button id="generateBtn">Generate Student Forms</button>
+
+            <div id="studentForms"></div>
+
+            <button id="calculateBtn" hidden>Generate Rank List</button>
+        </div>
+
+        <div class="result-box" id="result">
+            <h2>Student Rank List</h2>
+            <p>Your results will appear here.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
