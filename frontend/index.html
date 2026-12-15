@@ -1,1 +1,52 @@
-<!-- Frontend folder -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Performance Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">✦</div><div><b>EDU<span>METRICS</span></b><small>ACADEMIC INSIGHTS</small></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+    <a class="nav-link" href="#students"><span>♙</span> Students</a>
+    <a class="nav-link" href="#analytics"><span>▥</span> Analytics</a>
+    <a class="nav-link" href="#attendance"><span>◷</span> Attendance</a>
+    <div class="side-bottom"><div class="side-note"><span class="live-dot"></span> Local data storage active</div><small>STUDENT PERFORMANCE SUITE<br>JAVA EDITION · 1.0</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">ACADEMIC MANAGEMENT / OVERVIEW</div><h1>Student performance</h1></div><div class="top-actions"><button class="icon-btn" id="themeBtn" title="Toggle theme">☼</button><button class="btn btn-outline" id="exportBtn">↓ <span>Export CSV</span></button><button class="btn btn-primary" id="printBtn">Print report ↗</button></div></header>
+    <section class="hero" id="overview"><div><div class="eyebrow light">✦ STUDENT PERFORMANCE MANAGEMENT</div><h2>Turn marks into<br><em>meaningful insights.</em></h2><p>Manage student scores, track attendance, explore grade analytics and create a ranked performance report.</p><div class="hero-actions"><a class="btn btn-white" href="#input">＋ Add students</a><a class="hero-link" href="#analytics">Explore analytics <span>→</span></a></div></div><div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-card"><small>CLASS PERFORMANCE</small><strong id="heroAverage">—</strong><span>Average score</span><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="hero-stamp">REPORT<br>READY</div></div></section>
+    <section class="stats-grid">
+      <article class="stat-card"><div class="stat-top"><span>Total students</span><b class="stat-icon">♙</b></div><strong id="totalStudents">0</strong><small>Students in this class</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Class average</span><b class="stat-icon">⌁</b></div><strong id="classAverage">0.0<span>%</span></strong><small>Across all subjects</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Pass rate</span><b class="stat-icon">✓</b></div><strong id="passRate">0<span>%</span></strong><small>Average score ≥ 50%</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Attendance</span><b class="stat-icon">◷</b></div><strong id="attendanceRate">0<span>%</span></strong><small id="attendanceCount">0 present · 0 absent</small></article>
+    </section>
+    <section class="content-grid">
+      <div class="panel input-panel" id="input"><div class="panel-heading"><div><div class="eyebrow">01 / INPUT</div><h3>Student details</h3><p>Add your class list and enter marks for three subjects.</p></div><span class="panel-symbol">✎</span></div>
+        <div class="form-row"><label for="studentCount">Number of students</label><span class="hint">Enter a value from 1 to 100.</span><div class="count-control"><input type="number" id="studentCount" min="1" max="100" value="1"><button class="btn btn-primary" id="generateBtn">Generate forms <span>→</span></button></div></div>
+        <div id="generatedForms"></div><div id="formActions" class="form-actions hidden"><button class="btn btn-primary" id="saveBatchBtn">Save student records →</button><button class="btn btn-text" id="cancelBatchBtn">Cancel</button></div>
+        <div class="divider"></div><div class="quick-add"><div><b>Quick add one student</b><small>Already have a class list? Add a record directly.</small></div><button class="btn btn-outline" id="quickAddBtn">＋ Add one</button></div>
+      </div>
+      <div class="panel report-panel" id="students"><div class="panel-heading"><div><div class="eyebrow">02 / REPORT</div><h3>Performance report</h3><p>Your class results, ranked by total marks.</p></div><span class="report-count" id="reportCount">0 RECORDS</span></div>
+        <div class="report-empty" id="emptyState"><div class="empty-icon">▤</div><h4>Your report will appear here</h4><p>Generate student forms, enter the marks and attendance, then create your report.</p></div>
+        <div id="reportContent" class="hidden"><div class="toolbar"><input type="search" id="searchInput" placeholder="⌕  Search student name..."><select id="gradeFilter"><option value="">All grades</option><option>A+</option><option>A</option><option>B</option><option>C</option><option>D</option><option>F</option></select></div><div class="table-wrap"><table><thead><tr><th>RANK</th><th>STUDENT</th><th>TOTAL / 300</th><th>AVERAGE</th><th>GRADE</th><th>ATTENDANCE</th><th>ACTIONS</th></tr></thead><tbody id="studentRows"></tbody></table></div></div>
+      </div>
+    </section>
+    <section class="lower-grid" id="analytics">
+      <div class="panel"><div class="panel-heading"><div><div class="eyebrow">03 / INSIGHTS</div><h3>Grade distribution</h3><p>How your class is performing across grade bands.</p></div></div><div id="gradeChart" class="grade-chart"><div class="chart-empty">Add student results to see grade analytics.</div></div></div>
+      <div class="panel top-panel"><div class="panel-heading"><div><div class="eyebrow">04 / LEADERBOARD</div><h3>Top performers</h3><p>Leading students in your class.</p></div><span class="trophy">♜</span></div><div id="topStudents" class="top-list"><div class="chart-empty">Your top students will appear here.</div></div></div>
+    </section>
+    <section class="panel attendance-panel" id="attendance"><div class="panel-heading"><div><div class="eyebrow">05 / CLASS TRACKING</div><h3>Attendance overview</h3><p>Review and update attendance for each student.</p></div><span class="attendance-pill">LIVE RECORDS</span></div><div id="attendanceList" class="attendance-list"><div class="chart-empty">Attendance records will appear here.</div></div></section>
+    <footer>Built with <b>Java</b> · Student Marks Processor <span>ACADEMIC INSIGHTS PLATFORM</span></footer>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<dialog id="editDialog"><form method="dialog" id="editForm"><div class="dialog-head"><div><div class="eyebrow">STUDENT RECORD</div><h3>Edit student</h3></div><button class="icon-btn" value="cancel">×</button></div><input type="hidden" id="editId"><label>Student name<input id="editName" required maxlength="80"></label><div class="marks-grid"><label>Subject 1<input id="editM1" type="number" min="0" max="100" step="0.01" required></label><label>Subject 2<input id="editM2" type="number" min="0" max="100" step="0.01" required></label><label>Subject 3<input id="editM3" type="number" min="0" max="100" step="0.01" required></label></div><label>Attendance<select id="editPresent"><option value="true">Present</option><option value="false">Absent</option></select></label><div class="dialog-actions"><button class="btn btn-outline" value="cancel">Cancel</button><button class="btn btn-primary" id="saveEditBtn" type="button">Save changes</button></div></form></dialog>
+<script src="/script.js"></script>
+</body></html>
